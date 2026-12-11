@@ -1,0 +1,35 @@
+html,body {margin:0;min-height:100%;background:#0c0c0f;overscroll-behavior:none}
+body {touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+input,textarea {user-select:text;-webkit-user-select:text}
+#orbit-prototype {min-height:100dvh}
+#orbit-prototype .orb-device {height:100dvh;max-height:none;border:0;border-radius:0}
+#orbit-prototype .orb-header {height:calc(83px + env(safe-area-inset-top));padding-top:calc(9px + env(safe-area-inset-top))}
+#orbit-prototype .orb-page {padding-top:calc(92px + env(safe-area-inset-top));padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+#orbit-prototype .orb-home {padding-top:0}
+#orbit-prototype .orb-welcome {padding-top:calc(47px + env(safe-area-inset-top));padding-bottom:calc(29px + env(safe-area-inset-bottom))}
+#orbit-prototype .orb-sheet {padding-bottom:calc(21px + env(safe-area-inset-bottom))}
+#orbit-prototype .orb-toast {bottom:calc(86px + env(safe-area-inset-bottom))}
+#orbit-prototype .orb-entry {width:100%;text-align:left}
+#orbit-prototype .orb-entry strong {font-weight:600}
+#orbit-prototype .orb-reward-list {display:grid;gap:8px;margin:12px 0}
+#orbit-prototype .orb-achievement {padding:16px;margin-bottom:12px}
+#orbit-prototype .orb-achievement.is-locked {opacity:.72}
+#orbit-prototype .orb-achievement .orb-entry-icon {float:left;margin-right:12px}
+#orbit-prototype .orb-achievement h3 {font-size:16px}
+#orbit-prototype .orb-achievement p {font-size:12px;color:var(--muted);margin:5px 0 10px}
+#orbit-prototype .orb-achievement .orb-progress {clear:both}
+#orbit-prototype .orb-achievement small {display:block;margin-top:8px;color:var(--violet)}
+#orbit-prototype .orb-inline-note {margin:10px 0;font-size:12px;color:var(--muted)}
+#orbit-prototype .orb-danger {color:#ffc0cc}
+#orbit-prototype .orb-settings-group {display:grid;gap:10px;margin-top:20px}
+#orbit-prototype .orb-error:not([hidden]) {display:block}
+#orbit-prototype .orb-time-input {width:auto;min-width:100px}
+#orbit-prototype .orb-day-choices {grid-template-columns:repeat(7,minmax(0,1fr))}
+#orbit-prototype .orb-crystal-art {width:47px;height:69px;clip-path:polygon(50% 0,95% 27%,85% 81%,50% 100%,15% 81%,5% 27%);background:conic-gradient(from 25deg,#f8ebff,#b38de8,#5a396f,#d5b9ef,#f8ebff);filter:drop-shadow(0 0 10px #d2afff88)}
+#orbit-prototype .orb-atlas-art {width:68px;height:52px;border:2px solid #8e789d;border-radius:7px;background:radial-gradient(circle at 20% 27%,#f2dcff 1px,transparent 2px),radial-gradient(circle at 70% 65%,#f2dcff 1px,transparent 2px),radial-gradient(circle at 40% 55%,#f2dcff 2px,transparent 3px),linear-gradient(145deg,#322542,#16131d);box-shadow:0 0 20px #9f78cf44}
+#orbit-prototype .orb-comet-art {width:80px;height:7px;border-radius:50%;transform:rotate(-25deg);background:linear-gradient(90deg,transparent,#9a79c8,#fff4ff);box-shadow:0 0 18px #ceb0ff88}
+#orbit-prototype .orb-installed-object.crystal {right:27%;bottom:39%;transform:scale(.3);transform-origin:bottom right}
+#orbit-prototype .orb-installed-object.atlas {left:20%;bottom:48%;transform:scale(.5);transform-origin:bottom left}
+#orbit-prototype .orb-installed-object.comet {right:23%;top:18%;transform:scale(.65)}
+#orbit-prototype .orb-page-title {overflow-wrap:anywhere}
+@media(min-width:481px) {#orbit-prototype .orb-device {border-inline:1px solid #b5a8c42d}}

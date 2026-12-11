@@ -1,0 +1,55 @@
+{
+  "verifiedDate": "2026-12-11",
+  "androidApk": "deliverables\\Orbit-Android.apk",
+  "sha256": "629206ce741a700a441d6a1947312d2b86ac7e896ac6132f122aea81f3fe52c3",
+  "bytes": 4775747,
+  "androidLintErrors": 0,
+  "androidLintWarnings": 33,
+  "tests": {
+    "unitAndArchitecture": 29,
+    "mobileBrowser": 12,
+    "productionOffline": 1
+  },
+  "checks": {
+    "eslint": "passed",
+    "prettier": "passed",
+    "productionBuild": "passed",
+    "androidCleanBuildAndLint": "passed"
+  },
+  "design": {
+    "differentPixelsFraction": 0,
+    "screens": {
+      "home": 0,
+      "orbits": 0,
+      "timer": 0
+    },
+    "threshold": 0.001
+  },
+  "ios": "Project and build instructions supplied; not compiled on Windows",
+  "physicalDevicesTested": false,
+  "emulatorSmokeTest": {
+    "android": "16",
+    "api": 36,
+    "installedOverPreviousVersion": true,
+    "nativeLaunchVerified": true,
+    "storageFormat": 4,
+    "progressPreserved": true,
+    "screenshot": "D:/Android/Logs/Orbit-current-verification.png",
+    "apkSha256": "629206ce741a700a441d6a1947312d2b86ac7e896ac6132f122aea81f3fe52c3",
+    "orbitProcess": "2747",
+    "nativeStorageMigration": "v3 to v4 verified",
+    "nativeProgressPreserved": true,
+    "energyPreserved": 999264,
+    "habitsPreserved": 1,
+    "sessionsPreserved": 1
+  },
+  "signing": "Debug APK signed with original local debug key to preserve installed app data",
+  "architecture": "Google App Architecture principles adapted to JavaScript/Capacitor; see README and docs/decisions.md",
+  "verifiedAt": "2026-12-11T12:59:05.706722+00:00",
+  "productionStartup": {
+    "realBrowserTimersVerified": true,
+    "offlineStartupVerified": true,
+    "apkAssetsMatchBuild": true,
+    "apkZipAndSignatureVerified": true
+  }
+}

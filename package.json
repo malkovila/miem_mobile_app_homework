@@ -1,0 +1,52 @@
+{
+  "name": "orbit-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Orbit — личное пространство для привычек и фокуса",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node scripts/service-worker.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "playwright test",
+    "test:offline": "npm run build && playwright test --config playwright.production.config.js",
+    "sync": "npm run build && cap sync",
+    "android": "cap open android",
+    "ios": "cap open ios",
+    "lint": "eslint .",
+    "format:check": "prettier --check src/**/*.js src/main.js tests scripts/*.mjs *.js *.json README.md docs .github/workflows/mobile.yml",
+    "format": "prettier --write src/**/*.js src/main.js tests scripts/*.mjs *.js *.json README.md docs .github/workflows/mobile.yml",
+    "test:architecture": "node --test tests/architecture.test.js",
+    "check": "npm run lint && npm run format:check && npm test && npm run build"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/haptics": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "@capacitor/local-notifications": "^8.0.0",
+    "@capacitor/preferences": "^8.0.0",
+    "@capacitor/share": "^8.0.0",
+    "@capacitor/status-bar": "^8.0.0"
+  },
+  "overrides": {
+    "tar": "^8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.58.0",
+    "eslint": "^10.16.0",
+    "espree": "^11.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
+    "vite": "^7.3.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

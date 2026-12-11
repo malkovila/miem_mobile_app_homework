@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Orbit — привычки, фокус и маленькая личная вселенная. Продукт, архитектура и план развития."
+    />
+    <title>Orbit — пространство для важного</title>
+    <style>
+      :root {
+        --bg: #0c0c10;
+        --panel: #15151d;
+        --line: #2b2a37;
+        --text: #f2effa;
+        --muted: #a6a2b8;
+        --accent: #b4a1f5;
+        --green: #a4d5ba;
+        --radius: 24px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.65 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:hover {
+        color: var(--accent);
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 6px;
+      }
+      .skip {
+        position: fixed;
+        top: -100px;
+        left: 20px;
+        z-index: 20;
+        padding: 12px;
+        background: var(--panel);
+      }
+      .skip:focus {
+        top: 15px;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 40px;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #0c0c10ed;
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(16px);
+      }
+      .topbar {
+        min-height: 82px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 23px;
+        font-weight: 650;
+        letter-spacing: -1px;
+      }
+      .mark {
+        width: 32px;
+        height: 32px;
+        display: inline-grid;
+        place-items: center;
+        border: 1px solid var(--accent);
+        border-radius: 50%;
+        transform: rotate(-30deg) scaleY(0.65);
+      }
+      .mark::after {
+        content: '';
+        width: 10px;
+        height: 10px;
+        background: var(--accent);
+        border-radius: 50%;
+      }
+      nav {
+        display: flex;
+        gap: 28px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .tag {
+        color: var(--green);
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .tag::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.08fr 1fr;
+        align-items: center;
+        gap: 16px;
+        padding-top: 86px;
+        padding-bottom: 72px;
+        min-height: 650px;
+      }
+      h1 {
+        font-size: clamp(48px, 6.6vw, 82px);
+        line-height: 1.05;
+        letter-spacing: -4px;
+        font-weight: 500;
+        margin: 25px 0;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .lead {
+        max-width: 480px;
+        color: var(--muted);
+        font-size: 18px;
+      }
+      .cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 32px;
+      }
+      .btn {
+        display: inline-flex;
+        justify-content: center;
+        gap: 20px;
+        align-items: center;
+        padding: 13px 22px;
+        background: var(--accent);
+        color: #171120;
+        border: 1px solid var(--accent);
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .btn:hover {
+        color: #171120;
+        background: #c9b9ff;
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--text);
+        border-color: var(--line);
+      }
+      .universe {
+        position: relative;
+        height: 480px;
+        overflow: hidden;
+        background: radial-gradient(ellipse at center, #25203970, transparent 65%);
+      }
+      .universe::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        opacity: 0.5;
+        background-image: radial-gradient(circle, #b8acd6 1px, transparent 1.5px);
+        background-size: 71px 83px;
+        mask-image: radial-gradient(ellipse, #000, transparent 73%);
+      }
+      .orbit {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 390px;
+        height: 390px;
+        border: 1px solid #b4a1f51b;
+        border-radius: 50%;
+        transform: translate(-50%, -50%) rotate(-24deg) scaleY(0.65);
+      }
+      .orbit.two {
+        width: 490px;
+        height: 490px;
+        transform: translate(-50%, -50%) rotate(28deg) scaleY(0.65);
+      }
+      .orb {
+        position: absolute;
+        width: 210px;
+        height: 210px;
+        left: 50%;
+        top: 48%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 30% 25%,
+          #d1c5f8 0,
+          #8271bc 25%,
+          #42385c 49%,
+          #1b1924 73%
+        );
+        box-shadow:
+          inset -12px -18px 34px #060509,
+          0 0 75px #a391ea22;
+      }
+      .orb::after {
+        content: '';
+        position: absolute;
+        inset: 17px -55px;
+        border: 13px solid #b7a4ec55;
+        border-left-color: #c8b7ef88;
+        border-right-color: #8372ad77;
+        border-radius: 50%;
+        transform: rotate(-26deg) scaleY(0.33);
+      }
+      .moon {
+        width: 24px;
+        height: 24px;
+        position: absolute;
+        right: 12%;
+        top: 28%;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 25%, #d3cfc0, #4d4956 70%);
+      }
+      .hud {
+        position: absolute;
+        border: 1px solid #3b364a;
+        background: #17151fd9;
+        backdrop-filter: blur(12px);
+        border-radius: 17px;
+        padding: 14px 19px;
+        box-shadow: 0 16px 40px #0004;
+      }
+      .hud.top {
+        top: 35px;
+        left: 7%;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .hud.bottom {
+        bottom: 34px;
+        right: 4%;
+        min-width: 205px;
+      }
+      .hud strong {
+        display: block;
+        font-size: 14px;
+        color: var(--text);
+        font-weight: 500;
+      }
+      .hud .time {
+        font-size: 38px;
+        letter-spacing: -1.5px;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.3;
+      }
+      .hud small {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .little-line {
+        height: 3px;
+        background: #383142;
+        margin-top: 10px;
+        border-radius: 10px;
+      }
+      .little-line::after {
+        content: '';
+        display: block;
+        width: 65%;
+        height: 100%;
+        background: var(--accent);
+        border-radius: 10px;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-block: 1px solid var(--line);
+        padding: 25px 0;
+        gap: 28px;
+      }
+      .facts b {
+        display: block;
+        font-size: 17px;
+        font-weight: 500;
+      }
+      .facts span {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      section.content {
+        padding: 92px 0 0;
+      }
+      .eyebrow {
+        color: var(--accent);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+      }
+      h2 {
+        font-size: clamp(30px, 4vw, 46px);
+        line-height: 1.18;
+        letter-spacing: -1.6px;
+        font-weight: 500;
+        margin: 0 0 20px;
+      }
+      .intro {
+        max-width: 650px;
+        color: var(--muted);
+        margin: 0 0 34px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .card {
+        padding: 28px;
+        background: linear-gradient(145deg, #191821, #13131a);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+      .number {
+        display: inline-block;
+        color: var(--accent);
+        font-size: 12px;
+        border: 1px solid #464052;
+        border-radius: 50%;
+        width: 35px;
+        height: 35px;
+        text-align: center;
+        line-height: 33px;
+      }
+      h3 {
+        font-weight: 500;
+        font-size: 20px;
+        line-height: 1.35;
+        letter-spacing: -0.4px;
+        margin: 28px 0 12px;
+      }
+      .card p {
+        font-size: 14px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .loop {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 25px;
+        padding: 20px 24px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .loop b {
+        font-weight: 400;
+        color: var(--text);
+      }
+      .loop i {
+        color: var(--accent);
+        font-style: normal;
+      }
+      .arch {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 30px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 30px;
+      }
+      .layers {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .layer {
+        text-align: left;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        background: transparent;
+        border-radius: 13px;
+        padding: 16px 19px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .layer span {
+        font-size: 11px;
+      }
+      .layer[aria-pressed='true'] {
+        color: var(--text);
+        background: #b4a1f512;
+        border-color: #a28bda;
+      }
+      .layer[aria-pressed='true']::after {
+        content: '↗';
+        color: var(--accent);
+      }
+      .arch-detail {
+        padding: 7px 10px;
+      }
+      .arch-detail h3 {
+        margin-top: 0;
+        font-size: 25px;
+      }
+      .arch-detail p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      code {
+        font:
+          12px/1.6 ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+        color: #d5c6fc;
+        overflow-wrap: anywhere;
+      }
+      .principle {
+        margin-top: 24px;
+        padding-top: 17px;
+        border-top: 1px solid var(--line);
+        color: var(--green);
+        font-size: 13px;
+      }
+      .source {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 20px;
+      }
+      .source a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 20px;
+        margin-bottom: 28px;
+      }
+      .section-head h2 {
+        margin: 0;
+      }
+      .filters {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .filter {
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--muted);
+        border-radius: 30px;
+        padding: 8px 14px;
+        font-size: 12px;
+      }
+      .filter[aria-pressed='true'] {
+        color: var(--bg);
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .roadmap {
+        display: grid;
+        gap: 12px;
+      }
+      .phase {
+        display: grid;
+        grid-template-columns: 58px 1.3fr 1fr;
+        gap: 24px;
+        padding: 27px 30px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+      }
+      .phase[hidden] {
+        display: none;
+      }
+      .phase-id {
+        color: #6f6588;
+        font-size: 28px;
+        letter-spacing: -1px;
+      }
+      .phase h3 {
+        margin: 9px 0;
+      }
+      .phase p,
+      .phase li {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .phase p {
+        margin: 0;
+      }
+      .phase ul {
+        padding-left: 17px;
+        margin: 5px 0;
+      }
+      .status {
+        display: inline-block;
+        color: var(--accent);
+        font-size: 10px;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+      }
+      .status.done {
+        color: var(--green);
+      }
+      .criterion {
+        border-left: 1px solid var(--line);
+        padding-left: 24px;
+      }
+      .criterion b {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .footnote {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 16px;
+      }
+      .release {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .release .card h3 {
+        margin-top: 12px;
+      }
+      .release .label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--green);
+      }
+      .release .label.pending {
+        color: var(--accent);
+      }
+      details {
+        border-bottom: 1px solid var(--line);
+        padding: 18px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-size: 14px;
+      }
+      details p {
+        color: var(--muted);
+        font-size: 13px;
+        max-width: 750px;
+      }
+      footer {
+        margin-top: 90px;
+        border-top: 1px solid var(--line);
+        padding: 30px 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .footer-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      @media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+        .orb {
+          animation: float 9s ease-in-out infinite;
+        }
+        @keyframes float {
+          50% {
+            transform: translate(-50%, -54%);
+          }
+        }
+      }
+      @media (max-width: 850px) {
+        .wrap {
+          padding-inline: 24px;
+        }
+        .hero {
+          padding-top: 50px;
+          grid-template-columns: 1fr;
+        }
+        .hero .lead {
+          max-width: 600px;
+        }
+        .universe {
+          height: 390px;
+          max-width: 550px;
+          width: 100%;
+          margin: auto;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .card {
+          padding: 24px;
+        }
+        .card h3 {
+          margin-top: 16px;
+        }
+        .arch {
+          grid-template-columns: 1fr;
+        }
+        .phase {
+          grid-template-columns: 35px 1fr;
+          gap: 15px;
+        }
+        .criterion {
+          grid-column: 2;
+          border-left: 0;
+          padding: 12px 0 0;
+          border-top: 1px solid var(--line);
+        }
+        .section-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 500px) {
+        .wrap {
+          padding-inline: 20px;
+        }
+        .topbar {
+          min-height: 72px;
+          gap: 10px;
+        }
+        nav {
+          gap: 14px;
+          font-size: 12px;
+        }
+        nav a:first-child {
+          display: none;
+        }
+        .brand {
+          font-size: 20px;
+        }
+        h1 {
+          letter-spacing: -2.7px;
+        }
+        .lead {
+          font-size: 16px;
+        }
+        .universe {
+          height: 350px;
+        }
+        .orb {
+          width: 165px;
+          height: 165px;
+        }
+        .orbit {
+          width: 290px;
+          height: 290px;
+        }
+        .orbit.two {
+          width: 370px;
+          height: 370px;
+        }
+        .hud.top {
+          left: 0;
+          top: 10px;
+        }
+        .hud.bottom {
+          right: 0;
+          bottom: 10px;
+        }
+        .facts {
+          gap: 14px;
+        }
+        .facts b {
+          font-size: 13px;
+        }
+        .facts span {
+          font-size: 11px;
+        }
+        section.content {
+          padding-top: 64px;
+        }
+        .arch {
+          padding: 18px;
+          gap: 20px;
+        }
+        .layer {
+          padding: 14px;
+        }
+        .phase {
+          padding: 22px 18px;
+        }
+        .release {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      @media print {
+        header,
+        .cta,
+        .filters {
+          display: none;
+        }
+        body {
+          background: #fff;
+          color: #111;
+        }
+        :root {
+          --text: #111;
+          --muted: #444;
+          --panel: #fff;
+          --line: #bbb;
+          --accent: #6546a2;
+          --green: #287349;
+        }
+        .card,
+        .arch {
+          background: #fff;
+        }
+        .universe {
+          display: none;
+        }
+        .hero {
+          display: block;
+          min-height: 0;
+          padding-block: 30px;
+        }
+        .phase,
+        .card,
+        .arch {
+          break-inside: avoid;
+        }
+        section.content {
+          padding-top: 35px;
+        }
+        .phase[hidden] {
+          display: grid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Перейти к содержимому</a>
+    <header>
+      <div class="wrap topbar">
+        <a class="brand" href="#main" aria-label="Orbit — в начало"
+          ><span class="mark" aria-hidden="true"></span>Orbit</a
+        >
+        <nav aria-label="Разделы проекта">
+          <a href="#product">Идея</a><a href="#architecture">Архитектура</a
+          ><a href="#roadmap">Roadmap</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <span class="tag">Привычки · Фокус · Личный космос</span>
+          <h1 id="hero-title">Твоё время.<br />Твоя <em>вселенная.</em></h1>
+          <p class="lead">
+            Orbit превращает время на важное в видимый прогресс. Фокусируйся на задаче, развивай
+            планеты привычек и создавай пространство, в которое хочется возвращаться.
+          </p>
+          <div class="cta">
+            <a class="btn" href="#roadmap">План развития <span aria-hidden="true">↗</span></a
+            ><a class="btn ghost" href="../README.md">Читать README</a>
+          </div>
+        </div>
+        <div
+          class="universe"
+          role="img"
+          aria-label="Планета с кольцами. Иллюстрация сессии чтения на 25 минут."
+        >
+          <div class="orbit"></div>
+          <div class="orbit two"></div>
+          <div class="moon"></div>
+          <div class="orb"></div>
+          <div class="hud top"><strong>Читать каждый день</strong>Орбита становится больше</div>
+          <div class="hud bottom">
+            <small>ВРЕМЯ ДЛЯ ВАЖНОГО</small>
+            <div class="time">25:00</div>
+            <small>Одна сессия. Один маленький шаг.</small>
+            <div class="little-line"></div>
+          </div>
+        </div>
+      </section>
+      <div class="facts">
+        <div><b>Android + iOS</b><span>Общая логика приложения</span></div>
+        <div><b>Без регистрации</b><span>Данные на устройстве</span></div>
+        <div><b>Свой ритм</b><span>Без штрафов за пропуски</span></div>
+      </div>
+      <section id="product" class="content" aria-labelledby="product-title">
+        <div class="eyebrow">01 / Продукт</div>
+        <h2 id="product-title">Маленькие действия.<br />Осязаемые изменения.</h2>
+        <p class="intro">
+          Мотивация через спокойный ритуал и накопленный результат. Каждая привычка становится
+          планетой, а энергия фокуса помогает обустроить личную каюту.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <span class="number">01</span>
+            <h3>Выбрать важное</h3>
+            <p>
+              Создай привычку, выбери планету и дневную цель. Меняй цель по мере роста, сохраняя
+              историю своего пути.
+            </p>
+          </article>
+          <article class="card">
+            <span class="number">02</span>
+            <h3>Дать себе время</h3>
+            <p>
+              Запусти сессию на 5–120 минут. Пауза, продолжение и восстановление таймера помогают
+              заниматься в своём ритме.
+            </p>
+          </article>
+          <article class="card">
+            <span class="number">03</span>
+            <h3>Увидеть результат</h3>
+            <p>
+              Копи энергию, открывай достижения и артефакты. Смотри историю, развивай орбиты и
+              наполняй каюту деталями.
+            </p>
+          </article>
+        </div>
+        <div class="loop" aria-label="Цикл использования">
+          <b>Привычка</b><i aria-hidden="true">→</i><b>Фокус</b><i aria-hidden="true">→</i
+          ><b>Прогресс</b><i aria-hidden="true">→</i><b>Открытие</b
+          ><i aria-hidden="true">→</i>Следующий маленький шаг
+        </div>
+      </section>
+      <section id="architecture" class="content" aria-labelledby="arch-title">
+        <div class="eyebrow">02 / Инженерная основа</div>
+        <h2 id="arch-title">Понятно устроено.<br />Готово к развитию.</h2>
+        <p class="intro">
+          Принципы Google App Architecture адаптированы к JavaScript и Capacitor: однонаправленный
+          поток данных, отдельный держатель состояния, репозиторий и внедрение зависимостей.
+        </p>
+        <div class="arch">
+          <div class="layers" role="group" aria-label="Слои архитектуры">
+            <button
+              class="layer"
+              type="button"
+              data-layer="ui"
+              aria-pressed="true"
+              aria-controls="arch-detail"
+            >
+              UI + ViewModel <span>Отображение и действия</span></button
+            ><button
+              class="layer"
+              type="button"
+              data-layer="domain"
+              aria-pressed="false"
+              aria-controls="arch-detail"
+            >
+              Domain <span>Сценарии и правила</span></button
+            ><button
+              class="layer"
+              type="button"
+              data-layer="data"
+              aria-pressed="false"
+              aria-controls="arch-detail"
+            >
+              Data <span>Сохранение и миграции</span></button
+            ><button
+              class="layer"
+              type="button"
+              data-layer="platform"
+              aria-pressed="false"
+              aria-controls="arch-detail"
+            >
+              Platform <span>Возможности устройства</span>
+            </button>
+          </div>
+          <div id="arch-detail" class="arch-detail" aria-live="polite" aria-atomic="true">
+            <h3>Состояние вниз. Действия вверх.</h3>
+            <code>src/ui/orbit-view-model.js</code>
+            <p>
+              Экраны получают защищённый от изменений UiState. ViewModel принимает команды,
+              управляет навигацией и согласует таймер с жизненным циклом приложения.
+            </p>
+            <div class="principle">UI не обращается к хранилищу и Capacitor напрямую.</div>
+          </div>
+        </div>
+        <p class="source">
+          Основа:
+          <a href="https://developer.android.com/topic/architecture/recommendations"
+            >Google: рекомендации по архитектуре</a
+          >
+          ·
+          <a href="https://developer.android.com/topic/architecture/ui-layer/state-production"
+            >UI State production</a
+          >. Здесь используется JavaScript state holder; AndroidX ViewModel не подключён. Решения и
+          ограничения описаны в <a href="../README.md#архитектура">README</a>.
+        </p>
+      </section>
+      <section id="roadmap" class="content" aria-labelledby="roadmap-title">
+        <div class="eyebrow">03 / Roadmap</div>
+        <div class="section-head">
+          <h2 id="roadmap-title">От работающего ядра<br />к уверенному релизу.</h2>
+          <div class="filters" role="group" aria-label="Фильтр roadmap">
+            <button class="filter" data-filter="all" type="button" aria-pressed="true">Всё</button
+            ><button class="filter" data-filter="done" type="button" aria-pressed="false">
+              Готово</button
+            ><button class="filter" data-filter="next" type="button" aria-pressed="false">
+              Далее</button
+            ><button class="filter" data-filter="later" type="button" aria-pressed="false">
+              В перспективе
+            </button>
+          </div>
+        </div>
+        <p id="roadmap-count" class="footnote" aria-live="polite">Показано этапов: 5 из 5</p>
+        <div class="roadmap">
+          <article class="phase" data-status="done">
+            <span class="phase-id">01</span>
+            <div>
+              <span class="status done">Готово · Продуктовое ядро</span>
+              <h3>Личный космос работает</h3>
+              <p>
+                Привычки, таймер, история, энергия, магазин, достижения, архив и перенос данных
+                через резервную копию.
+              </p>
+            </div>
+            <div class="criterion">
+              <b>Результат</b>
+              <ul>
+                <li>Первый запуск без демонстрационных данных.</li>
+                <li>Основные пользовательские пути проверяются в браузере.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="phase" data-status="done">
+            <span class="phase-id">02</span>
+            <div>
+              <span class="status done">Готово · Архитектурная основа</span>
+              <h3>Правила отделены от экранов</h3>
+              <p>
+                Слои, внедрение зависимостей, неизменяемые снимки, последовательные транзакции и
+                совместимость со старыми сохранениями.
+              </p>
+            </div>
+            <div class="criterion">
+              <b>Результат</b>
+              <ul>
+                <li>Автоматическая проверка границ импортов и циклов.</li>
+                <li>Тесты с управляемым временем и отказами хранилища.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="phase" data-status="next">
+            <span class="phase-id">03</span>
+            <div>
+              <span class="status">Далее · Проверка устройств</span>
+              <h3>Пройти реальный мобильный день</h3>
+              <p>
+                Android: расширить проверку с эмулятора на физические устройства. iOS: собрать
+                проект на Mac и пройти сценарии на iPhone.
+              </p>
+            </div>
+            <div class="criterion">
+              <b>Критерии готовности</b>
+              <ul>
+                <li>Фон, блокировка, перезапуск, уведомления и отказ разрешений.</li>
+                <li>VoiceOver / TalkBack, крупный шрифт, длительное использование.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="phase" data-status="next">
+            <span class="phase-id">04</span>
+            <div>
+              <span class="status">Далее · Подготовка релиза</span>
+              <h3>Подготовить выпуск в магазины</h3>
+              <p>
+                Подпись релизов, политика конфиденциальности, карточки магазинов и закрытое
+                тестирование с обратной связью.
+              </p>
+            </div>
+            <div class="criterion">
+              <b>Критерии готовности</b>
+              <ul>
+                <li>Подписанные Android AAB и iOS Archive.</li>
+                <li>Проверены обновление, восстановление данных и сценарии ошибок.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="phase" data-status="later">
+            <span class="phase-id">05</span>
+            <div>
+              <span class="status">В перспективе · После обратной связи</span>
+              <h3>Развивать то, что нужно людям</h3>
+              <p>
+                Облачная синхронизация, виджеты и новые ритуалы — после проверки спроса. При росте
+                истории — переход с JSON на SQLite.
+              </p>
+            </div>
+            <div class="criterion">
+              <b>Условия начала</b>
+              <ul>
+                <li>Подтверждена потребность и определены метрики пользы.</li>
+                <li>Для синхронизации согласованы приватность и разрешение конфликтов.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <p class="footnote">
+          Это порядок приоритетов, а не обещание сроков. Даты определяются после проверки устройств
+          и обратной связи.
+        </p>
+      </section>
+      <section class="content" aria-labelledby="release-title">
+        <div class="eyebrow">04 / Честный статус</div>
+        <h2 id="release-title">Что можно пробовать сейчас</h2>
+        <div class="release">
+          <article class="card">
+            <span class="label">Android · Тестовая сборка</span>
+            <h3>APK и эмулятор на D:</h3>
+            <p>
+              Подготовлен debug APK. В Windows настроен официальный Android Emulator. Команда
+              запуска и инструкция находятся в README.
+            </p>
+            <div class="cta">
+              <a class="btn ghost" href="../deliverables/Orbit-Android.apk"
+                >Открыть APK <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+          <article class="card">
+            <span class="label pending">iOS · Проект подготовлен</span>
+            <h3>Следующий шаг — Mac</h3>
+            <p>
+              Xcode-проект и инструкция включены. Сборка и запуск iOS в текущей Windows-среде не
+              проверены. Для установки на iPhone нужна подпись Apple.
+            </p>
+            <div class="cta">
+              <a class="btn ghost" href="../README.md#ios"
+                >Инструкция iOS <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </article>
+        </div>
+        <details>
+          <summary>Как хранятся данные?</summary>
+          <p>
+            Локально: Capacitor Preferences на телефоне, localStorage в браузере. Репозиторий
+            сохраняет основную и предыдущую версии. Для переноса и дополнительной защиты от потери
+            устройства есть экспорт JSON. Облачной синхронизации пока нет.
+          </p>
+        </details>
+        <details>
+          <summary>Что происходит с таймером в фоне?</summary>
+          <p>
+            Время восстанавливается по сохранённому дедлайну, даже если JavaScript остановлен
+            системой. Уведомления планируются через нативный API. Их доставка зависит от разрешений
+            и ограничений ОС; после возвращения результат согласуется с сохранённой сессией.
+          </p>
+        </details>
+        <details>
+          <summary>Какие проверки предусмотрены?</summary>
+          <p>
+            ESLint, форматирование, границы зависимостей, правила наград и времени, миграции, отказы
+            записи, жизненный цикл, браузерные сценарии, офлайн-запуск и Android lint. Сравнение с
+            исходным HTML контролирует сохранение дизайна. Результаты текущей проверки — в
+            deliverables/verification.json.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-row">
+        <span>Orbit / Пространство для важного</span
+        ><span>Обновлено 10 декабря 2026 · <a href="decisions.md">Архитектурные решения ↗</a></span>
+      </div>
+    </footer>
+    <script>
+      const details = {
+        ui: [
+          'Состояние вниз. Действия вверх.',
+          'src/ui/orbit-view-model.js',
+          'Экраны получают защищённый от изменений UiState. ViewModel принимает команды, управляет навигацией и согласует таймер с жизненным циклом приложения.',
+          'UI не обращается к хранилищу и Capacitor напрямую.',
+        ],
+        domain: [
+          'Правила живут независимо от экрана.',
+          'src/domain/model/ + src/domain/use-cases/',
+          'Сценарии вызывают репозиторий через переданную зависимость. Модель рассчитывает минуты, награды, дневные цели и развитие планет без DOM и нативных плагинов.',
+          'Время передаётся явно — сценарии можно проверять без ожидания.',
+        ],
+        data: [
+          'Один владелец устойчивого состояния.',
+          'src/data/repositories/orbit-repository.js',
+          'Репозиторий проверяет данные и публикует снимок после успешной записи. Маппер отделяет формат хранения от модели и читает сохранения предыдущей версии.',
+          'Сессия, баланс и награды сохраняются одной операцией основного ключа.',
+        ],
+        platform: [
+          'Нативные возможности за границей.',
+          'src/platform/ + src/app/bootstrap.js',
+          'Адаптеры отвечают за уведомления, виброотклик, звук, экспорт и события ОС. Composition root собирает зависимости для мобильного приложения или браузера.',
+          'Нативные зависимости заменяются управляемыми подделками в тестах.',
+        ],
+      };
+      for (const button of document.querySelectorAll('[data-layer]')) {
+        button.addEventListener('click', () => {
+          for (const item of document.querySelectorAll('[data-layer]'))
+            item.setAttribute('aria-pressed', String(item === button));
+          const [title, file, text, principle] = details[button.dataset.layer];
+          const panel = document.querySelector('#arch-detail');
+          panel.querySelector('h3').textContent = title;
+          panel.querySelector('code').textContent = file;
+          panel.querySelector('p').textContent = text;
+          panel.querySelector('.principle').textContent = principle;
+        });
+      }
+      for (const button of document.querySelectorAll('[data-filter]')) {
+        button.addEventListener('click', () => {
+          for (const item of document.querySelectorAll('[data-filter]'))
+            item.setAttribute('aria-pressed', String(item === button));
+          const phases = [...document.querySelectorAll('[data-status]')];
+          for (const phase of phases)
+            phase.hidden =
+              button.dataset.filter !== 'all' && phase.dataset.status !== button.dataset.filter;
+          document.querySelector('#roadmap-count').textContent =
+            `Показано этапов: ${phases.filter((phase) => !phase.hidden).length} из ${phases.length}`;
+        });
+      }
+    </script>
+  </body>
+</html>

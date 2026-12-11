@@ -1,0 +1,10 @@
+{
+  "terminal.integrated.env.windows": {
+    "ANDROID_HOME": "D:\\Android\\Sdk",
+    "ANDROID_AVD_HOME": "D:\\Android\\Avd",
+    "ANDROID_USER_HOME": "D:\\Android\\User",
+    "ANDROID_EMULATOR_HOME": "D:\\Android\\User",
+    "JAVA_HOME": "D:\\Android\\Java\\jdk-21.0.13.1+2",
+    "PATH": "D:\\Android\\Sdk\\emulator;D:\\Android\\Sdk\\platform-tools;D:\\Android\\Sdk\\cmdline-tools\\latest\\bin;${env:PATH}"
+  }
+}

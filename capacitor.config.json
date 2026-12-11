@@ -1,0 +1,17 @@
+{
+  "appId": "space.orbit.focus",
+  "appName": "Orbit",
+  "webDir": "dist",
+  "backgroundColor": "#0c0c0f",
+  "android": { "backgroundColor": "#0c0c0f", "allowMixedContent": false },
+  "ios": {
+    "backgroundColor": "#0c0c0f",
+    "contentInset": "never",
+    "preferredContentMode": "mobile"
+  },
+  "plugins": {
+    "SystemBars": { "style": "DARK", "insetsHandling": "css" },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#0c0c0f", "overlaysWebView": false },
+    "LocalNotifications": { "smallIcon": "ic_stat_orbit", "iconColor": "#c4adf9" }
+  }
+}
